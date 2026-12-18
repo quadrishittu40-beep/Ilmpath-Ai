@@ -90,24 +90,24 @@
     const ar = document.documentElement.lang === "ar";
     const mode = document.querySelector('[data-i18n="demoAssistant"]');
     const note = document.querySelector(".demo-note");
-    if (mode) mode.textContent = ar ? "مساعد دراسي مجاني · مكتبة محلية" : "Free study mode · Local learning library";
+    if (mode) mode.textContent = ar ? "مدرس مباشر من Groq · مكتبة احتياطية" : "Groq live tutor · Local library backup";
     if (note) note.textContent = ar
-      ? "يعمل هذا الوضع دون اشتراك أو رصيد API. الإجابات من مواد تعليمية محددة وليست فتوى، وتحقق من الأدلة مع أهل العلم."
-      : "Free mode: no subscription or API credits needed. Answers come from a limited study library, not a live AI or fatwa service. Verify evidence with qualified scholars.";
+      ? "يستخدم المدرس المباشر حدود Groq المجانية عند توفرها. عند تعذر الخدمة، يبحث التطبيق في مكتبة الدروس المحلية. الإجابات التعليمية ليست فتوى."
+      : "Live answers use Groq's available free-tier limits. If the service is unavailable or its limit is reached, IlmPath searches its local study library. Educational support, not a fatwa.";
   }
 
-  function addMessage(type, content) {
+  function addMessage(type, content, label) {
     const row = document.createElement("div");
     row.className = "message " + (type === "user" ? "user" : "assistant");
     const avatar = document.createElement("span");
     avatar.className = "message-avatar";
     avatar.textContent = type === "user" ? "S" : "✧";
     const body = document.createElement("div");
-    const label = document.createElement("small");
-    label.textContent = type === "user" ? (document.documentElement.lang === "ar" ? "أنت" : "YOU") : "ILMPATH STUDY GUIDE";
+    const small = document.createElement("small");
+    small.textContent = label || (type === "user" ? (document.documentElement.lang === "ar" ? "أنت" : "YOU") : "ILMPATH AI");
     const p = document.createElement("p");
     p.textContent = content;
-    body.append(label, p);
+    body.append(small, p);
     row.append(avatar, body);
     messages.append(row);
     messages.scrollTop = messages.scrollHeight;
@@ -122,22 +122,43 @@
     const ar = document.documentElement.lang === "ar";
     const card = findCard(question);
     if (card) return ar ? card.ar : card.en;
-    const words = question.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word.length > 2);
+    const words = question.toLowerCase().split(/[^\\p{L}\\p{N}]+/u).filter(word => word.length > 2);
     const related = cards.filter(card => words.some(word => card.keys.test(word))).slice(0, 3);
     if (related.length) {
-      return (ar ? "وجدت موضوعات قريبة في مكتبة التعلم:\n" : "I found related topics in the study library:\n") +
-        related.map(card => "• " + (ar ? card.ar.split("\n")[0] : card.en.split("\n")[0])).join("\n") +
-        (ar ? "\n\nاكتب اسم الموضوع بوضوح لأعرض ملخصه." : "\n\nType one of these topic names more specifically to open its study note.");
+      return (ar ? "وجدت موضوعات قريبة في مكتبة التعلم:\\n" : "I found related topics in the study library:\\n") +
+        related.map(card => "• " + (ar ? card.ar.split("\\n")[0] : card.en.split("\\n")[0])).join("\\n") +
+        (ar ? "\\n\\nاكتب اسم الموضوع بوضوح لأعرض ملخصه." : "\\n\\nType one of these topic names more specifically to open its study note.");
     }
     return ar
-      ? "لم أجد بعد مادة مناسبة لهذا السؤال في المكتبة التعليمية المجانية. جرّب كلمات مثل: التوحيد، الصلاة، الوضوء، الصيام، القرآن، الحديث، النحو أو الصرف. ستضاف موضوعات أخرى تدريجيا."
-      : "This question is not yet covered in the free study library. Try a topic such as Tawheed, Salah, Wudu, fasting, Qur'an, Hadith, Arabic grammar (Nahw) or morphology (Sarf). More reviewed study topics can be added over time.";
+      ? "لم أجد بعد مادة مناسبة لهذا السؤال في المكتبة التعليمية المجانية. جرّب: التوحيد، الصلاة، الوضوء، الصيام، القرآن، الحديث، النحو أو الصرف."
+      : "This topic is not yet covered in the local study library. Try Tawheed, Salah, Wudu, fasting, Qur'an, Hadith, Nahw or Sarf. The live tutor may still be able to answer it.";
+  }
+
+  async function sendQuestion(question) {
+    const language = document.documentElement.lang === "ar" ? "ar" : "en";
+    const level = document.getElementById("levelSelect")?.value || "General learner";
+    const history = conversation.slice(-8);
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, language, level, history })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.answer) throw new Error(data.error || "Groq is unavailable");
+      conversation.push({ role: "user", content: question }, { role: "assistant", content: data.answer });
+      addMessage("assistant", data.answer, "ILMPATH AI · GROQ");
+    } catch (error) {
+      const fallback = answerQuestion(question);
+      conversation.push({ role: "user", content: question }, { role: "assistant", content: fallback });
+      addMessage("assistant", fallback, language === "ar" ? "مكتبة التعلم المحلية · وضع احتياطي" : "LOCAL STUDY LIBRARY · FALLBACK");
+    }
   }
 
   setLabels();
   document.getElementById("langBtn")?.addEventListener("click", () => setTimeout(setLabels, 0));
 
-  document.addEventListener("submit", event => {
+  document.addEventListener("submit", async event => {
     if (event.target !== form) return;
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -145,17 +166,14 @@
     if (!question) return;
     input.value = "";
     addMessage("user", question);
-    conversation.push({ role: "user", content: question });
     if (sendButton) sendButton.disabled = true;
-    const loading = addMessage("assistant", document.documentElement.lang === "ar" ? "جارٍ البحث في مكتبة التعلم..." : "Searching the study library...");
-    // Small delay keeps the interaction readable without making a network request.
-    window.setTimeout(() => {
+    const loading = addMessage("assistant", document.documentElement.lang === "ar" ? "جارٍ الاتصال بمدرس IlmPath..." : "Connecting to the IlmPath tutor...");
+    try {
+      await sendQuestion(question);
+    } finally {
       loading.remove();
-      const answer = answerQuestion(question);
-      addMessage("assistant", answer);
-      conversation.push({ role: "assistant", content: answer });
       if (sendButton) sendButton.disabled = false;
       input.focus();
-    }, 180);
+    }
   }, true);
 })();
