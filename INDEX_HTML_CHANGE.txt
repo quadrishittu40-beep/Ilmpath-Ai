@@ -1,0 +1,4 @@
+Add this one line immediately after the existing <script src="app.js"></script> line:
+<script src="ai-bridge.js"></script>
+
+The standalone ai-bridge.js file is included in this package.

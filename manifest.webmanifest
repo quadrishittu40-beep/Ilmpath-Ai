@@ -1,0 +1,17 @@
+{
+  "name": "IlmPath AI",
+  "short_name": "IlmPath AI",
+  "description": "Your Intelligent Islamic Learning Companion",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbfcfa",
+  "theme_color": "#123d32",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

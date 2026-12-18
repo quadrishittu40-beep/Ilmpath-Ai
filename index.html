@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <meta name="description" content="IlmPath AI — your intelligent Islamic learning companion.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>IlmPath AI — Islamic Learning</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="IlmPath AI home">
+      <span class="brand-mark">ع</span>
+      <span><strong>IlmPath <em>AI</em></strong><small data-i18n="tagline">Your Intelligent Islamic Learning Companion</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="langBtn" aria-label="Switch language">العربية</button>
+      <button class="avatar" title="Learner profile">S</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label" data-i18n="workspace">LEARNING SPACE</div>
+      <button class="nav-item active" data-page="home"><span>⌂</span><b data-i18n="overview">Overview</b></button>
+      <button class="nav-item" data-page="learn"><span>▤</span><b data-i18n="courses">Courses</b></button>
+      <button class="nav-item" data-page="tutor"><span>✧</span><b data-i18n="aiTutor">AI Tutor</b><i class="new-dot"></i></button>
+      <button class="nav-item" data-page="exams"><span>✓</span><b data-i18n="exams">Practice & Exams</b></button>
+      <button class="nav-item" data-page="progress"><span>◷</span><b data-i18n="progress">My Progress</b></button>
+      <div class="side-divider"></div>
+      <div class="side-label" data-i18n="resources">RESOURCES</div>
+      <button class="nav-item" data-page="principles"><span>☼</span><b data-i18n="principles">Learning principles</b></button>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong data-i18n="needHelp">Need learning support?</strong><p data-i18n="helpText">Ask the AI Tutor to explain a topic step by step.</p><button class="text-link" data-goto="tutor" data-i18n="askTutor">Ask the tutor →</button></div>
+        <small>ILMPATH AI · DEMO VERSION</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="page-home" class="page active">
+        <div class="welcome-row">
+          <div><div class="eyebrow" data-i18n="learningToday">YOUR LEARNING JOURNEY</div><h1 data-i18n="welcome">Assalamu Alaikum, learner</h1><p class="muted" data-i18n="welcomeSub">Build understanding through guided Islamic learning.</p></div>
+          <div class="level-select"><label for="levelSelect" data-i18n="yourLevel">YOUR LEVEL</label><select id="levelSelect"><option>Primary 1–6</option><option>JSS 1–3</option><option>SS 1–3</option><option>University / Tertiary</option><option>Adult learner</option><option>Traditional Islamic studies</option></select></div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-copy"><span class="hero-kicker" data-i18n="featuredPath">FEATURED LEARNING PATH</span><h2 data-i18n="heroTitle">Foundations of Islamic Belief</h2><p data-i18n="heroText">Start with the essential beliefs of Islam, explained clearly and supported by learning activities.</p><button class="primary-btn" data-goto="learn"><span data-i18n="explorePath">Explore learning paths</span><span>↗</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book-art"><span>اقرأ</span><small>ILM · KNOWLEDGE</small></div><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div></div>
+        </div>
+
+        <div class="section-heading"><div><h2 data-i18n="continueLearning">Continue learning</h2><p class="muted" data-i18n="continueSub">Pick up where you left off.</p></div><button class="text-link" data-goto="learn" data-i18n="viewAll">View all →</button></div>
+        <div class="course-grid" id="homeCourses"></div>
+
+        <div class="section-heading"><div><h2 data-i18n="quickActions">Quick actions</h2><p class="muted" data-i18n="quickSub">Choose how you want to study today.</p></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-goto="tutor"><span class="quick-icon violet">✧</span><strong data-i18n="askQuestion">Ask a question</strong><small data-i18n="askQuestionSub">Get a level-aware explanation</small><span class="quick-arrow">↗</span></button>
+          <button class="quick-card" data-goto="exams"><span class="quick-icon amber">✓</span><strong data-i18n="takeQuiz">Take a short quiz</strong><small data-i18n="takeQuizSub">Check what you understand</small><span class="quick-arrow">↗</span></button>
+          <button class="quick-card" data-goto="learn"><span class="quick-icon teal">▤</span><strong data-i18n="studyArabic">Study Arabic</strong><small data-i18n="studyArabicSub">Grammar, vocabulary and writing</small><span class="quick-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section id="page-learn" class="page">
+        <div class="page-heading"><div class="eyebrow" data-i18n="academy">THE ACADEMY</div><h1 data-i18n="courseLibrary">Course library</h1><p class="muted" data-i18n="courseLibrarySub">Explore Islamic knowledge through organised learning pathways.</p></div>
+        <div class="filter-row"><input id="courseSearch" type="search" placeholder="Search courses..." data-placeholder="searchCourses"><select id="categoryFilter"><option value="all">All subjects</option><option value="Qur'an">Qur'an</option><option value="Hadith">Hadith</option><option value="Aqeedah">Aqeedah</option><option value="Fiqh">Fiqh</option><option value="Arabic">Arabic</option><option value="Sirah">Sirah</option></select></div>
+        <div class="course-grid" id="allCourses"></div>
+      </section>
+
+      <section id="page-tutor" class="page">
+        <div class="page-heading"><div class="eyebrow">ILMPATH INTELLIGENCE</div><h1 data-i18n="tutorTitle">Ask your AI Islamic Tutor</h1><p class="muted" data-i18n="tutorSub">Explore concepts with explanations adapted to your learning level.</p></div>
+        <div class="tutor-layout">
+          <div class="chat-panel">
+            <div class="chat-header"><div class="tutor-avatar">✧</div><div><strong>IlmPath Tutor</strong><small><span class="online-dot"></span><span data-i18n="demoAssistant">Learning assistant · Demo mode</span></small></div><span class="chat-level" id="chatLevel">Primary 1–6</span></div>
+            <div class="chat-messages" id="chatMessages"><div class="message assistant"><span class="message-avatar">✧</span><div><small>ILMPATH TUTOR</small><p data-i18n="tutorGreeting">Wa alaikum assalam! What Islamic topic would you like to understand today? I can explain concepts, suggest study steps and create practice questions.</p></div></div></div>
+            <div class="suggestions"><button data-prompt="Explain the five pillars of Islam.">Five pillars of Islam</button><button data-prompt="What is Tawheed? Explain simply.">What is Tawheed?</button><button data-prompt="Explain the importance of Salah.">Importance of Salah</button></div>
+            <form id="chatForm" class="chat-input"><input id="chatInput" autocomplete="off" placeholder="Ask an Islamic Studies question..." data-placeholder="askPlaceholder"><button class="send-btn" type="submit" aria-label="Send message">➤</button></form>
+            <div class="demo-note" data-i18n="demoNote">Demo responses only. Connect a verified AI service and reviewed Islamic knowledge sources before public use.</div>
+          </div>
+          <aside class="tutor-aside"><div class="info-card"><span class="info-symbol">◈</span><h3 data-i18n="betterAnswers">Get better explanations</h3><p data-i18n="betterAnswersText">Choose your learning level on the dashboard. The full AI version will adapt vocabulary, depth and examples to your level.</p></div><div class="safety-card"><strong>⚑ <span data-i18n="religiousAccuracy">Religious accuracy</span></strong><p data-i18n="religiousAccuracyText">Always verify religious evidence. This demo is not a source of fatwa. Scholarly disagreements should be clearly identified and personal rulings referred to qualified scholars.</p></div></aside>
+        </div>
+      </section>
+
+      <section id="page-exams" class="page">
+        <div class="page-heading"><div class="eyebrow" data-i18n="assessment">ASSESSMENT CENTRE</div><h1 data-i18n="practiceTitle">Practice & examinations</h1><p class="muted" data-i18n="practiceSub">Strengthen your understanding with short knowledge checks.</p></div>
+        <div class="exam-layout"><div class="exam-intro"><span class="exam-symbol">✓</span><h2 data-i18n="dailyCheck">Knowledge check</h2><p data-i18n="dailyCheckText">A short introductory quiz about the foundations of Islam.</p><div class="exam-meta"><span>5 questions</span><span>·</span><span>Instant feedback</span></div><button class="primary-btn" id="startQuiz" data-i18n="startQuiz">Start quiz ↗</button></div><div class="exam-side"><h3 data-i18n="assessmentIncludes">Assessment tools</h3><div class="tool-line"><span>◉</span><div><strong data-i18n="practiceQuizzes">Practice quizzes</strong><small data-i18n="practiceQuizzesSub">Topic-by-topic knowledge checks</small></div></div><div class="tool-line"><span>▤</span><div><strong data-i18n="mockExams">Mock examinations</strong><small data-i18n="mockExamsSub">Timed assessments by level</small></div></div><div class="tool-line"><span>▧</span><div><strong data-i18n="resultsReports">Results and reports</strong><small data-i18n="resultsReportsSub">Review strengths and areas to improve</small></div></div></div></div>
+        <div id="quizArea" class="quiz-area hidden"></div>
+      </section>
+
+      <section id="page-progress" class="page">
+        <div class="page-heading"><div class="eyebrow" data-i18n="yourActivity">YOUR ACTIVITY</div><h1 data-i18n="progressTitle">My learning progress</h1><p class="muted" data-i18n="progressSub">A simple view of your activity in this demo.</p></div>
+        <div class="stats-grid"><div class="stat-card"><small data-i18n="lessonsViewed">Lessons viewed</small><strong id="lessonsCount">0</strong><span>↗ <span data-i18n="keepGoing">Keep going</span></span></div><div class="stat-card"><small data-i18n="quizzesCompleted">Quizzes completed</small><strong id="quizCount">0</strong><span>✓ <span data-i18n="practiceBuilds">Practice builds confidence</span></span></div><div class="stat-card"><small data-i18n="savedCourses">Saved courses</small><strong id="savedCount">0</strong><span>☆ <span data-i18n="yourLibrary">Your study library</span></span></div></div>
+        <div class="progress-panel"><h2 data-i18n="learningOverview">Learning overview</h2><p class="muted" data-i18n="progressEmpty">Your learning activity will appear here as you explore lessons and complete quizzes.</p><div class="progress-track"><span id="progressFill"></span></div><small id="progressLabel">0% demo activity</small></div>
+      </section>
+
+      <section id="page-principles" class="page">
+        <div class="page-heading"><div class="eyebrow">OUR APPROACH</div><h1 data-i18n="principlesTitle">Learning with care and evidence</h1><p class="muted" data-i18n="principlesSub">The principles guiding IlmPath AI.</p></div>
+        <div class="principles-grid"><article><span>01</span><h3 data-i18n="principleOne">Authentic sources</h3><p data-i18n="principleOneText">Qur'anic verses, Hadith and scholarly references must be traceable and reviewed.</p></article><article><span>02</span><h3 data-i18n="principleTwo">Level-aware teaching</h3><p data-i18n="principleTwoText">Content should match the learner's age, prior knowledge and educational level.</p></article><article><span>03</span><h3 data-i18n="principleThree">Respectful scholarship</h3><p data-i18n="principleThreeText">Explain established matters clearly and represent legitimate scholarly differences fairly.</p></article><article><span>04</span><h3 data-i18n="principleFour">Learning by doing</h3><p data-i18n="principleFourText">Use reflection, exercises, quizzes and practical examples to deepen understanding.</p></article></div>
+        <div class="safety-card wide"><strong>Important educational boundary</strong><p>IlmPath AI is an educational aid, not a mufti or substitute for qualified Islamic scholarship. Before launch, every source collection and sensitive religious answer workflow should be reviewed by qualified scholars.</p></div>
+      </section>
+      <footer class="footer"><span>© 2026 IlmPath AI</span><span data-i18n="footerText">Knowledge with clarity · Learning with purpose</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
