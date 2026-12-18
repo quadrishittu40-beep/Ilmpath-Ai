@@ -1,7 +1,9 @@
 (() => {
   "use strict";
 
-  const API_URL = "https://ilmpath-ai-api.vercel.app/api/chat";
+  const API_URL = location.hostname.endsWith("github.io")
+    ? "https://ilmpath-ai-api.vercel.app/api/chat"
+    : "/api/chat";
   const form = document.getElementById("chatForm");
   const input = document.getElementById("chatInput");
   const messages = document.getElementById("chatMessages");
