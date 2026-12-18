@@ -1,4 +1,8 @@
-const ALLOWED_ORIGIN = "https://maknazulirfanacademy-coder.github.io";
+const ALLOWED_ORIGINS = new Set([
+  "https://maknazulirfanacademy-coder.github.io",
+  "https://ilmpath-ai-api.vercel.app",
+  "https://ilmpath-ai-f3gobqa9b-maknazul-irfan-academy.vercel.app"
+]);
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 12;
 const buckets = new Map();
@@ -6,8 +10,8 @@ const buckets = new Map();
 function send(res, status, body, origin) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
-  if (origin === ALLOWED_ORIGIN) {
-    res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
+  if (ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
   }
   return res.status(status).json(body);
@@ -15,12 +19,12 @@ function send(res, status, body, origin) {
 
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin || "";
-  if (origin && origin !== ALLOWED_ORIGIN) {
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
     return send(res, 403, { error: "Origin not allowed." }, "");
   }
 
   if (req.method === "OPTIONS") {
-    res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
+    if (ALLOWED_ORIGINS.has(origin)) res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
     res.setHeader("Access-Control-Max-Age", "86400");
