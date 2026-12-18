@@ -1,4 +1,4 @@
-const CACHE = "ilmpath-ai-v2";
+const CACHE = "ilmpath-ai-v3";
 const FILES = [
   "./",
   "./index.html",
